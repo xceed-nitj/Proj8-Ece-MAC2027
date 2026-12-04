@@ -137,7 +137,7 @@ function CommonTemplate(props) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55 }}
-              className="prose prose-sm sm:prose-base lg:prose-lg max-w-none
+              className="mac-justify prose prose-sm sm:prose-base lg:prose-lg max-w-none
                          prose-headings:text-slate-800 prose-headings:font-poppins
                          prose-p:text-slate-600 prose-p:leading-relaxed
                          prose-a:text-blue-600 prose-a:no-underline hover:prose-a:text-blue-700

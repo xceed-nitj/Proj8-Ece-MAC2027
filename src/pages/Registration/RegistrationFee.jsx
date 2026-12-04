@@ -61,7 +61,7 @@ function RegistrationFee(props) {
                     {data ? (
                         <div className="text-black-700 prose max-w-none">
                             <div className="overflow-x-auto">
-                                <div dangerouslySetInnerHTML={{ __html: data[0].description }} />
+                                <div className="mac-justify" dangerouslySetInnerHTML={{ __html: data[0].description }} />
                             </div>
                         </div>
                     ) : (
