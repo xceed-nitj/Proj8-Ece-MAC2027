@@ -1,129 +1,208 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import axios from "axios";
 import Navbar from "../components/Navbar";
-import Slider from "../components/Slider";
-import AboutConf from "../components/Aboutconf.jsx";
-import Timeline from "../components/Timeline";
-import AboutNITJ from "../components/AboutNITJ";
-import CountdownBox from "../components/timer.jsx";
-import AboutDept from "../components/AboutDept.jsx";
 import Footer from "../components/Footer";
+import Hero from "../components/mac/Hero";
+import PartnerStrip from "../components/mac/PartnerStrip";
+import Ticker from "../components/mac/Ticker";
+import SpeakerCarousel from "../components/mac/SpeakerCarousel";
+import TimelineTable from "../components/mac/TimelineTable";
+import InfoBox from "../components/mac/InfoBox";
+import QuickLinksStrip from "../components/mac/QuickLinksStrip";
 import getEnvironment from "../getenvironment";
+import useConfData from "../useConfData";
+import { PAGES } from "../components/mac/links";
 
-// Default layout — used while loading fails or before anything is configured.
-// Matches the current hardcoded page exactly (speakers/sponsors hidden).
-const DEFAULT_SECTIONS = [
-  { key: "slider", visible: true },
-  { key: "aboutConf", visible: true },
-  { key: "timeline", visible: true },
-  { key: "aboutInstitute", visible: true },
-  { key: "countdown", visible: true },
-  { key: "aboutDept", visible: true },
-  { key: "speakers", visible: false },
-  { key: "sponsors", visible: false },
-  { key: "cmtNotice", visible: true },
-];
+// Section photos the old About components used.
+const CONF_IMAGES = ["/ece3.png", "/ece2.png", "/ece4.jpg"];
+const NITJ_IMAGES = ["/img1.jpg", "/img2.jpg", "/img3.jpg", "/ece2.jpg"];
+const DEPT_IMAGES = ["/ece1.jpeg", "/ece3.png", "/ece4.jpg"];
 
-function Home(props) {
-  const confId = props.confId;
-  const [sections, setSections] = useState(DEFAULT_SECTIONS);
-  const [loadingLayout, setLoadingLayout] = useState(true);
-  const [apiUrl, setApiUrl] = useState(null);
-
+// Cross-fading photo, like the welcome image on the reference site.
+function PhotoFade({ images, alt, className = "" }) {
+  const [i, setI] = useState(0);
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    const id = setInterval(() => setI((n) => (n + 1) % images.length), 4500);
+    return () => clearInterval(id);
+  }, [images.length]);
+  return (
+    <div className={`relative overflow-hidden shadow-sm bg-slate-100 ${className}`}>
+      {images.map((src, n) => (
+        <img
+          key={src}
+          src={src}
+          alt={n === i ? alt : ""}
+          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000"
+          style={{ opacity: n === i ? 1 : 0 }}
+          loading="lazy"
+        />
+      ))}
+    </div>
+  );
+}
 
-  useEffect(() => {
-    getEnvironment().then((url) => setApiUrl(url));
-  }, []);
+// Which blocks are shown is still controlled from the admin panel's Home
+// Layout tab (visibility only; the page layout itself is fixed).
+const DEFAULT_VISIBLE = {
+  slider: true,
+  aboutConf: true,
+  timeline: true,
+  aboutInstitute: true,
+  aboutDept: true,
+  cmtNotice: true,
+};
 
-  // Fetch the section order/visibility configured in the admin panel.
+function useSectionVisibility(confId) {
+  const [visible, setVisible] = useState(DEFAULT_VISIBLE);
   useEffect(() => {
-    if (!apiUrl || !confId) return;
     let cancelled = false;
-    setLoadingLayout(true);
-    axios
-      .get(`${apiUrl}/conferencemodule/homelayout/public/${confId}`, {
-        withCredentials: true,
-      })
+    getEnvironment()
+      .then((apiUrl) =>
+        axios.get(`${apiUrl}/conferencemodule/homelayout/public/${confId}`, { withCredentials: true })
+      )
       .then((res) => {
-        if (cancelled) return;
-        const data = res.data;
-        if (Array.isArray(data.sections) && data.sections.length > 0) {
-          setSections(data.sections); // already sorted by order on the server
-        }
+        if (cancelled || !Array.isArray(res.data?.sections) || !res.data.sections.length) return;
+        const v = { ...DEFAULT_VISIBLE };
+        res.data.sections.forEach((s) => {
+          if (s.key in v) v[s.key] = s.visible !== false;
+        });
+        setVisible(v);
       })
-      .catch((err) => {
-        console.error("Home layout fetch failed, using default layout:", err);
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingLayout(false);
-      });
-    return () => { cancelled = true; };
-  }, [apiUrl, confId]);
+      .catch((err) => console.error("Home layout fetch failed, showing all sections:", err));
+    return () => {
+      cancelled = true;
+    };
+  }, [confId]);
+  return visible;
+}
 
-  // Map each admin-panel section key to its component/block. Timeline and
-  // CountdownBox pick their design themselves from the homecustomisation
-  // endpoint (see useComponentDesign), so no design prop is passed here.
-  const SECTION_RENDERERS = {
-    slider: () => <Slider confid={confId} />,
-    aboutConf: () => (
-      <section className="py-0">
-        <AboutConf confid={confId} />
-      </section>
-    ),
-    timeline: () => <Timeline confid={confId} />,
-    aboutInstitute: () => (
-      <section className="bg-gradient-to-b from-blue-50/40 to-white">
-        <AboutNITJ confid={confId} />
-      </section>
-    ),
-    countdown: () => <CountdownBox confid={confId} />,
-    aboutDept: () => (
-      <section className="bg-white">
-        <AboutDept confid={confId} />
-      </section>
-    ),
-    cmtNotice: () => (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <p className="text-xs text-slate-400 text-center leading-relaxed">
-          The Microsoft CMT service was used for managing the peer-reviewing process for this
-          conference. This service was provided for free by Microsoft and they bore all expenses,
-          including costs for Azure cloud services as well as for software development and support.
-        </p>
+function Html({ html, loading }) {
+  if (loading) {
+    return (
+      <div className="space-y-3 animate-pulse" aria-hidden="true">
+        {[100, 96, 98, 90, 70].map((w, i) => (
+          <div key={i} className="h-4 rounded bg-slate-200" style={{ width: `${w}%` }} />
+        ))}
       </div>
-    ),
-  };
+    );
+  }
+  return (
+    <div
+      className="text-left md:text-justify leading-[1.75] text-[16px] [&_p]:mb-4"
+      style={{ color: "var(--mac-text)" }}
+      dangerouslySetInnerHTML={{ __html: html || "" }}
+    />
+  );
+}
+
+function Banner({ id, children }) {
+  return (
+    <h3 id={id} className="mac-banner scroll-mt-24 text-[26px] px-6 py-2.5 mt-10 mb-5">
+      {children}
+    </h3>
+  );
+}
+
+function Home({ confId }) {
+  const location = useLocation();
+  const visible = useSectionVisibility(confId);
+  const { data: home, loading } = useConfData(`home/conf/${confId}`);
+  const about = home?.about || [];
+
+  // Scroll to "/#section" targets coming from the menu; otherwise to top.
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const t = setTimeout(() => {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => clearTimeout(t);
+  }, [location.hash, loading]);
 
   return (
-    <div className="bg-white overflow-x-hidden">
-      {/* Navigation — always shown */}
+    <div className="bg-white mac-font-body overflow-x-hidden">
       <Navbar confid={confId} />
 
-      {/* Home sections, in the order configured from the admin panel */}
-      {loadingLayout ? (
-        // Loading state — lightweight skeleton blocks while layout is fetched
-        <div className="animate-pulse space-y-6 py-8" aria-hidden="true">
-          <div className="h-[420px] bg-slate-100" />
-          <div className="max-w-7xl mx-auto px-4 space-y-4">
-            <div className="h-6 w-1/3 bg-slate-100 rounded" />
-            <div className="h-4 w-full bg-slate-100 rounded" />
-            <div className="h-4 w-5/6 bg-slate-100 rounded" />
-            <div className="h-4 w-2/3 bg-slate-100 rounded" />
-          </div>
-        </div>
-      ) : (
-        sections
-          .filter((s) => s.visible)
-          .map((s) => {
-            const render = SECTION_RENDERERS[s.key];
-            return render ? <div key={s.key}>{render(s)}</div> : null;
-          })
-      )}
+      {visible.slider && <Hero />}
+      <PartnerStrip />
+      <Ticker confid={confId} />
 
-      {/* Footer — always shown */}
-      <Footer />
+      <div className="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-[4%] xl:px-0 py-8 lg:py-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,812px)_408px] xl:justify-between">
+        {/* ── Main column ── */}
+        <main className="min-w-0">
+          {visible.aboutConf && (
+            <section id="about-conference" className="scroll-mt-24">
+              <div className="text-center">
+                <h2 className="mac-font-heading font-semibold text-[34px] sm:text-[44px]" style={{ color: "var(--mac-accent)" }}>
+                  Welcome to MAC-2027
+                </h2>
+                <div className="mac-rule mt-2 mb-6" />
+              </div>
+              <PhotoFade images={CONF_IMAGES} alt="MAC 2027 at NIT Jalandhar" className="w-full h-[240px] sm:h-[450px] mb-7" />
+              <Html html={about[0]?.description} loading={loading} />
+            </section>
+          )}
+
+          {visible.aboutInstitute && (
+            <section>
+              <Banner id="about-nitj">{about[1]?.title || "About NIT Jalandhar"}:</Banner>
+              <PhotoFade images={NITJ_IMAGES} alt="NIT Jalandhar campus" className="w-full h-[220px] sm:h-[340px] mb-5" />
+              <Html html={about[1]?.description} loading={loading} />
+            </section>
+          )}
+
+          {visible.aboutDept && (
+            <section>
+              <Banner id="about-dept">{about[2]?.title || "About the Department"}:</Banner>
+              <PhotoFade images={DEPT_IMAGES} alt="Department of Electronics and Communication Engineering" className="w-full h-[220px] sm:h-[340px] mb-5" />
+              <Html html={about[2]?.description} loading={loading} />
+              <a
+                href={PAGES.deptWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block font-semibold hover:underline"
+                style={{ color: "var(--mac-accent)" }}
+              >
+                Visit Website →
+              </a>
+            </section>
+          )}
+
+          {visible.cmtNotice && (
+            <p className="mt-8 text-[13px] leading-relaxed text-slate-500 text-justify">
+              The Microsoft CMT service was used for managing the peer-reviewing process for this
+              conference. This service was provided for free by Microsoft and they bore all expenses,
+              including costs for Azure cloud services as well as for software development and support.
+            </p>
+          )}
+        </main>
+
+        {/* ── Sidebar ── */}
+        <aside className="self-start rounded-lg border border-slate-300 bg-[#eceff4] px-5 py-8 space-y-10">
+          <section className="text-center">
+            <h2 className="mac-heading text-[30px] mb-6">Keynote Speakers</h2>
+            <SpeakerCarousel confid={confId} />
+          </section>
+
+          {visible.timeline && (
+            <section id="important-dates" className="text-center scroll-mt-24">
+              <h2 className="mac-heading text-[30px] mb-4">Time Line</h2>
+              <TimelineTable confid={confId} />
+            </section>
+          )}
+
+          <div className="space-y-7">
+            <InfoBox title="About NIT Jalandhar" href="/#about-nitj" />
+            <InfoBox title="About Dept. of Electronics & Communication Engg." href="/#about-dept" />
+          </div>
+        </aside>
+      </div>
+
+      <QuickLinksStrip confid={confId} />
+      <Footer confid={confId} />
     </div>
   );
 }

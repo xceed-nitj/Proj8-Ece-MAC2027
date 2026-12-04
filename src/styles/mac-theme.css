@@ -1,0 +1,288 @@
+/*
+ * MAC 2027 site theme.
+ * Layout follows the PIICON-2026 conference site (logo header, full-width
+ * menu bar, hero, sponsor strip, ticker, content + sidebar, quick-link strip,
+ * diagonal footer) with a royal-blue + rose colour scheme.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap");
+
+:root {
+  --mac-primary: #0b3c8c;        /* royal blue */
+  --mac-primary-2: #1554c0;      /* lighter blue */
+  --mac-primary-dark: #082a63;
+  --mac-accent: #c2185b;         /* rose */
+  --mac-accent-light: #ff6fa5;
+  --mac-tint: #dbe7ff;           /* pale blue strip */
+  --mac-tint-2: #c7d9ff;
+  --mac-text: #4a4f57;
+  --mac-panel: #eceff4;
+}
+
+.mac-font-heading { font-family: "Oswald", "Arial Narrow", sans-serif; }
+.mac-font-body { font-family: "Open Sans", system-ui, sans-serif; }
+
+/* Section heading: Oswald, accent colour, blue -> rose underline. */
+.mac-heading {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  color: var(--mac-accent);
+  line-height: 1.15;
+  padding-bottom: 0.6rem;
+  position: relative;
+  display: inline-block;
+}
+.mac-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--mac-primary-2), var(--mac-accent));
+}
+.mac-heading-block { display: block; }
+
+/* Underline-only rule used under headings that span a column. */
+.mac-rule {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--mac-primary-2), var(--mac-accent));
+}
+
+/* Banner sub-heading ("Past Conferences:" style). */
+.mac-banner {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  color: var(--mac-primary-dark);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #e6eeff 0%, #fdf0f5 100%);
+  box-shadow: 0 4px 10px rgba(11, 60, 140, 0.08);
+  border-radius: 4px;
+}
+.mac-banner::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, var(--mac-primary-2), var(--mac-accent));
+}
+.mac-banner::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--mac-primary-2), var(--mac-accent));
+}
+
+/* Menu bar */
+.mac-navbar {
+  background: linear-gradient(180deg, var(--mac-primary-2) 0%, var(--mac-primary) 100%);
+  border-bottom: 3px solid var(--mac-accent);
+  font-family: "Open Sans", system-ui, sans-serif;
+}
+.mac-nav-link {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.mac-nav-item + .mac-nav-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 16px;
+  transform: translateY(-50%);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+.mac-nav-active {
+  background: var(--mac-primary-dark);
+  box-shadow: inset 0 -3px 0 var(--mac-accent-light);
+}
+
+/* Ticker */
+@keyframes mac-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.mac-marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: mac-marquee 40s linear infinite;
+}
+.mac-marquee:hover .mac-marquee-track { animation-play-state: paused; }
+
+/* Hero title */
+.mac-hero-title {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(8, 42, 99, 0.85), 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Shared "signal" background (footer + page title banner): deep navy with
+   radiating signal waves (antenna motif) in the bottom-right corner over a
+   faint dot grid. */
+.mac-signal-bg {
+  background:
+    radial-gradient(ellipse at 85% 110%, rgba(194, 24, 91, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 0% 0%, rgba(21, 84, 192, 0.45) 0%, transparent 50%),
+    linear-gradient(160deg, #0a2350 0%, #061736 60%, #050f26 100%);
+  position: relative;
+  overflow: hidden;
+}
+.mac-signal-bg::before,
+.mac-signal-bg::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.mac-signal-bg::before {
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.mac-signal-bg::after {
+  right: -180px;
+  bottom: -180px;
+  width: 760px;
+  height: 760px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Ccircle cx='600' cy='600' r='90' fill='none' stroke='%23ff6fa5' stroke-opacity='0.9' stroke-width='2'/%3E%3Ccircle cx='600' cy='600' r='160' fill='none' stroke='%23ff6fa5' stroke-opacity='0.64' stroke-width='2'/%3E%3Ccircle cx='600' cy='600' r='230' fill='none' stroke='%236fa3ff' stroke-opacity='0.56' stroke-width='1.5'/%3E%3Ccircle cx='600' cy='600' r='300' fill='none' stroke='%236fa3ff' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ccircle cx='600' cy='600' r='370' fill='none' stroke='%23ff6fa5' stroke-opacity='0.35' stroke-width='1.5'/%3E%3Ccircle cx='600' cy='600' r='440' fill='none' stroke='%236fa3ff' stroke-opacity='0.29' stroke-width='1'/%3E%3Ccircle cx='600' cy='600' r='510' fill='none' stroke='%236fa3ff' stroke-opacity='0.22' stroke-width='1'/%3E%3Ccircle cx='600' cy='600' r='580' fill='none' stroke='%23ff6fa5' stroke-opacity='0.16' stroke-width='1'/%3E%3C/svg%3E") no-repeat right bottom / contain;
+}
+@media (max-width: 640px) {
+  .mac-signal-bg::after { width: 420px; height: 420px; right: -120px; bottom: -120px; }
+}
+.mac-signal-bg > * { position: relative; z-index: 1; }
+.mac-footer { font-family: "Open Sans", system-ui, sans-serif; }
+/* Title banner: smaller wave set so the rings are visible in a short band. */
+.mac-page-banner::after { width: 520px; height: 520px; right: -140px; bottom: -260px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mac-marquee-track { animation: none; }
+}
+
+/* ── Common-template page content (HTML authored in the admin panel) ──────
+ * Headings get the gradient banner used on the home page; body text, lists,
+ * links and tables follow the reference site's inner pages. Tailwind's
+ * preflight strips these defaults, so they are restored here. */
+.mac-content {
+  color: var(--mac-text);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.mac-content > *:first-child { margin-top: 0; }
+.mac-content p { margin: 0 0 1rem; }
+.mac-content h1,
+.mac-content h2,
+.mac-content h3,
+.mac-content h4 {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  color: var(--mac-primary-dark);
+  line-height: 1.25;
+  position: relative;
+  overflow: hidden;
+  margin: 2rem 0 1rem;
+  padding: 0.55rem 1.25rem 0.65rem 1.6rem;
+  background: linear-gradient(90deg, #e6eeff 0%, #fdf0f5 100%);
+  box-shadow: 0 4px 10px rgba(11, 60, 140, 0.08);
+  border-radius: 4px;
+}
+.mac-content h1 { font-size: 30px; }
+.mac-content h2 { font-size: 28px; }
+.mac-content h3 { font-size: 26px; }
+.mac-content h4 { font-size: 22px; }
+.mac-content h1::before,
+.mac-content h2::before,
+.mac-content h3::before,
+.mac-content h4::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: linear-gradient(180deg, var(--mac-primary-2), var(--mac-accent));
+}
+.mac-content h1::after,
+.mac-content h2::after,
+.mac-content h3::after,
+.mac-content h4::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--mac-primary-2), var(--mac-accent));
+}
+/* Minor headings: accent text with a short underline. */
+.mac-content h5,
+.mac-content h6 {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  color: var(--mac-accent);
+  font-size: 20px;
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  display: inline-block;
+  border-bottom: 3px solid;
+  border-image: linear-gradient(90deg, var(--mac-primary-2), var(--mac-accent)) 1;
+}
+.mac-content h6 { font-size: 17px; }
+.mac-content a { color: var(--mac-accent); word-break: break-word; }
+.mac-content a:hover { text-decoration: underline; }
+.mac-content strong, .mac-content b { color: #2f3640; font-weight: 700; }
+.mac-content ul, .mac-content ol { margin: 0 0 1rem; padding-left: 2rem; }
+.mac-content ul { list-style: disc; }
+.mac-content ol { list-style: decimal; }
+.mac-content li { margin: 0.2rem 0; }
+.mac-content li::marker { color: var(--mac-primary-2); }
+.mac-content img { max-width: 100%; height: auto; }
+.mac-content hr { border: 0; height: 3px; margin: 2rem 0; background: linear-gradient(90deg, var(--mac-primary-2), var(--mac-accent)); }
+.mac-content blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 4px solid var(--mac-accent);
+  background: #f6f8fc;
+}
+.mac-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  border: 1px solid #c9ced6;
+  display: block;
+  overflow-x: auto;
+}
+@media (min-width: 768px) { .mac-content table { display: table; } }
+.mac-content th,
+.mac-content td {
+  border: 1px solid #d3d8e0;
+  padding: 0.6rem 0.6rem;
+  vertical-align: top;
+  text-align: left;
+}
+.mac-content thead th,
+.mac-content tr:first-child th {
+  background: #eef1f6;
+  color: #3c4350;
+  font-weight: 600;
+}
+.mac-content tbody tr:nth-child(even) td { background: #eef1f6; }
+.mac-content td ul, .mac-content td ol { margin-bottom: 0; padding-left: 1.25rem; }
+
+/* Quill 2 output: bullet lists are <ol><li data-list="bullet">. */
+.mac-content li[data-list="bullet"] { list-style-type: disc; }
+.mac-content li[data-list="ordered"] { list-style-type: decimal; }
+.mac-content .ql-ui { display: none; }
+.mac-content .ql-align-center { text-align: center; }
+.mac-content .ql-align-right { text-align: right; }
+.mac-content .ql-align-justify { text-align: justify; }
+.mac-content .ql-indent-1 { margin-left: 2em; }
+.mac-content .ql-indent-2 { margin-left: 4em; }
+
+/* Sub-sections from the admin panel (subheading + content). */
+.mac-subsection { margin-top: 0.5rem; }
+.mac-subsection:first-child .mac-subheading { margin-top: 0; }
