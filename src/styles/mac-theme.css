@@ -286,7 +286,7 @@
 .mac-justify p, .mac-justify li, .mac-justify blockquote { text-align: justify; }
 .mac-content td p, .mac-content th p, .mac-content td li, .mac-content th li,
 .mac-justify td, .mac-justify th, .mac-justify td p, .mac-justify th p { text-align: left; }
-.mac-content :is(h1, h2, h3, h4, h5, h6), .mac-justify :is(h1, h2, h3, h4, h5, h6) { text-align: left; hyphens: manual; }
+.mac-content :is(h1, h2, h3, h4, h5, h6, .mac-minor-heading), .mac-justify :is(h1, h2, h3, h4, h5, h6) { text-align: left; hyphens: manual; }
 .mac-content .ql-align-center, .mac-justify .ql-align-center { text-align: center; }
 .mac-content .ql-align-right, .mac-justify .ql-align-right { text-align: right; }
 .mac-content .ql-indent-1 { margin-left: 2em; }
