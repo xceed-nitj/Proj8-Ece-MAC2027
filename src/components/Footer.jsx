@@ -1,5 +1,22 @@
 import { Link } from "react-router-dom";
 import FlagCounter from "./FlagCounter";
+import useConfData from "../useConfData";
+import { CONF_ID } from "../config";
+import { PAGES, useSpeakersHref } from "./mac/links";
+
+// NIT Jalandhar map embed already used by the site's Location page.
+const NITJ_MAP_EMBED =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3407.1377287966196!2d75.53326491497945!3d31.39686998141244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a5a5747a9eb91%3A0xee7a6c0cae52768!2sDr%20B%20R%20Ambedkar%20National%20Institute%20of%20Technology%20Jalandhar!5e0!3m2!1sen!2sin!4v1679911376371!5m2!1sen!2sin";
+
+// Prefer the coordinates saved in the admin panel's Location tab.
+function mapSrc(location) {
+  const lat = parseFloat(location?.latitude);
+  const lng = parseFloat(location?.longitude);
+  if (Number.isFinite(lat) && Number.isFinite(lng)) {
+    return `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+  }
+  return NITJ_MAP_EMBED;
+}
 
 const Icon = ({ d }) => (
   <svg className="h-4 w-4 mt-[3px] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -27,15 +44,18 @@ function FooterHeading({ children }) {
   );
 }
 
-const QUICK_LINKS = [
-  { name: "Call for Papers / Tracks", href: "/69cc7e9d993a5edc16baf1c0" },
-  { name: "Keynote Speakers", href: "/69cc7ea8993a5edc16baf25a" },
-  { name: "Registration Fee", href: "/69cc7ebb993a5edc16baf397" },
-  { name: "Accommodation", href: "/69cc7ec7993a5edc16baf3f2" },
-  { name: "Location", href: "/69cc7ec2993a5edc16baf3cc" },
-];
+export default function Footer({ confid = CONF_ID }) {
+  const { data: location } = useConfData(`location/${confid}`);
+  const speakersHref = useSpeakersHref(confid);
+  const quickLinks = [
+    { name: "Call for Papers / Tracks", href: PAGES.tracks },
+    { name: "Keynote Speakers", href: speakersHref },
+    { name: "Registration Fee", href: PAGES.registrationFee },
+    { name: "Accommodation", href: PAGES.accommodation },
+    { name: "Location", href: PAGES.location },
+    { name: "Contact Us", href: PAGES.contact },
+  ];
 
-export default function Footer() {
   return (
     <footer className="mac-footer mac-signal-bg text-white/90 text-[15px]">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-16 pt-12 pb-6">
@@ -73,16 +93,18 @@ export default function Footer() {
 
           {/* Organised by + quick links */}
           <div>
-            <FooterHeading>Organised By:</FooterHeading>
-            <p className="leading-relaxed mb-7">
-              Department of Electronics and Communication Engineering,
-              <br />
-              Dr B R Ambedkar NIT Jalandhar
+            <FooterHeading>About MAC 2027:</FooterHeading>
+            <p className="leading-relaxed mb-3">
+              The International Conference MAC 2027 brings together leading researchers and
+              industry experts to explore advances in recent technologies.
+            </p>
+            <p className="leading-relaxed mb-7 text-white/75">
+              Organized by Dept. of Electronics &amp; Communication Engineering, NIT Jalandhar
             </p>
             <FooterHeading>Quick Links:</FooterHeading>
             <ul className="space-y-1.5">
-              {QUICK_LINKS.map((l) => (
-                <li key={l.href}>
+              {quickLinks.map((l) => (
+                <li key={l.name}>
                   <Link to={l.href} className="hover:underline hover:text-white">
                     {l.name}
                   </Link>
@@ -97,13 +119,20 @@ export default function Footer() {
             <div className="overflow-hidden rounded border border-white/20 bg-white/5">
               <iframe
                 title="NIT Jalandhar on Google Maps"
-                src="https://www.google.com/maps?q=Dr+B+R+Ambedkar+National+Institute+of+Technology+Jalandhar&output=embed"
+                src={mapSrc(location)}
                 className="w-full h-[230px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-            <div className="mt-5">
+            <Link
+              to={PAGES.location}
+              className="mt-2 inline-block text-sm font-semibold hover:underline"
+              style={{ color: "var(--mac-accent-light)" }}
+            >
+              How to Reach NIT Jalandhar →
+            </Link>
+            <div className="mt-4">
               <FlagCounter />
             </div>
           </div>

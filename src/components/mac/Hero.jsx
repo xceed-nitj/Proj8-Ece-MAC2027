@@ -1,6 +1,15 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { PAGES } from "./links";
 
-const SLIDES = ["/img1.jpg", "/ece2.jpg", "/img2.jpg", "/img3.jpg", "/ece1.jpeg"];
+// Same hero images the site used before.
+const SLIDES = ["/heroImages/hero1.png", "/heroImages/hero2.png", "/heroImages/hero3.png", "/heroImages/hero4.png"];
+
+const CTAS = [
+  { name: "Register Now", href: PAGES.registrationFee, primary: true },
+  { name: "Submit Paper", href: PAGES.registrationLink },
+  { name: "Contact Us", href: PAGES.contact },
+];
 
 // Full-width image slider with the conference title over it.
 export default function Hero() {
@@ -14,7 +23,7 @@ export default function Hero() {
   return (
     <section
       className="relative w-full overflow-hidden bg-[color:var(--mac-primary-dark)]"
-      style={{ height: "clamp(320px, 52vw, 560px)" }}
+      style={{ height: "clamp(400px, 52vw, 580px)" }}
       aria-label="MAC 2027"
     >
       {SLIDES.map((src, i) => (
@@ -35,7 +44,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="absolute inset-x-0 bottom-[12%] px-4 text-center">
+      <div className="absolute inset-x-0 bottom-[9%] px-4 text-center">
         <h1 className="mac-hero-title text-[22px] sm:text-[34px] lg:text-[44px] leading-tight">
           4th International Conference on Microwave, Antenna and Communication (MAC-2027)
         </h1>
@@ -43,8 +52,24 @@ export default function Hero() {
           className="mac-hero-title mt-2 text-[14px] sm:text-[20px] lg:text-[26px] font-semibold"
           style={{ color: "#ffd1e3" }}
         >
-          16th – 18th April 2027 | Dr B R Ambedkar NIT Jalandhar, Punjab, India
+          April 16–18, 2027 | NIT Jalandhar, Punjab, India
         </p>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          {CTAS.map((c) => (
+            <Link
+              key={c.name}
+              to={c.href}
+              className="mac-font-heading text-[15px] sm:text-[17px] font-semibold px-5 py-2.5 rounded-md shadow-lg transition-transform hover:-translate-y-0.5"
+              style={
+                c.primary
+                  ? { background: "var(--mac-accent)", color: "#fff" }
+                  : { background: "rgba(255,255,255,0.12)", color: "#fff", border: "1px solid rgba(255,255,255,0.45)" }
+              }
+            >
+              {c.name}
+            </Link>
+          ))}
+        </div>
       </div>
 
       <div className="absolute bottom-4 inset-x-0 flex justify-center gap-2">

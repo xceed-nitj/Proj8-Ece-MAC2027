@@ -12,6 +12,35 @@ import InfoBox from "../components/mac/InfoBox";
 import QuickLinksStrip from "../components/mac/QuickLinksStrip";
 import getEnvironment from "../getenvironment";
 import useConfData from "../useConfData";
+import { PAGES } from "../components/mac/links";
+
+// Section photos the old About components used.
+const CONF_IMAGES = ["/ece3.png", "/ece2.png", "/ece4.jpg"];
+const NITJ_IMAGES = ["/img1.jpg", "/img2.jpg", "/img3.jpg", "/ece2.jpg"];
+const DEPT_IMAGES = ["/ece1.jpeg", "/ece3.png", "/ece4.jpg"];
+
+// Cross-fading photo, like the welcome image on the reference site.
+function PhotoFade({ images, alt, className = "" }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % images.length), 4500);
+    return () => clearInterval(id);
+  }, [images.length]);
+  return (
+    <div className={`relative overflow-hidden shadow-sm bg-slate-100 ${className}`}>
+      {images.map((src, n) => (
+        <img
+          key={src}
+          src={src}
+          alt={n === i ? alt : ""}
+          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000"
+          style={{ opacity: n === i ? 1 : 0 }}
+          loading="lazy"
+        />
+      ))}
+    </div>
+  );
+}
 
 // Which blocks are shown is still controlled from the admin panel's Home
 // Layout tab (visibility only; the page layout itself is fixed).
@@ -112,11 +141,7 @@ function Home({ confId }) {
                 </h2>
                 <div className="mac-rule mt-2 mb-6" />
               </div>
-              <img
-                src="/ece2.jpg"
-                alt="Department of Electronics and Communication Engineering, NIT Jalandhar"
-                className="w-full max-h-[450px] object-cover mb-7 shadow-sm"
-              />
+              <PhotoFade images={CONF_IMAGES} alt="MAC 2027 at NIT Jalandhar" className="w-full h-[240px] sm:h-[450px] mb-7" />
               <Html html={about[0]?.description} loading={loading} />
             </section>
           )}
@@ -124,6 +149,7 @@ function Home({ confId }) {
           {visible.aboutInstitute && (
             <section>
               <Banner id="about-nitj">{about[1]?.title || "About NIT Jalandhar"}:</Banner>
+              <PhotoFade images={NITJ_IMAGES} alt="NIT Jalandhar campus" className="w-full h-[220px] sm:h-[340px] mb-5" />
               <Html html={about[1]?.description} loading={loading} />
             </section>
           )}
@@ -131,7 +157,17 @@ function Home({ confId }) {
           {visible.aboutDept && (
             <section>
               <Banner id="about-dept">{about[2]?.title || "About the Department"}:</Banner>
+              <PhotoFade images={DEPT_IMAGES} alt="Department of Electronics and Communication Engineering" className="w-full h-[220px] sm:h-[340px] mb-5" />
               <Html html={about[2]?.description} loading={loading} />
+              <a
+                href={PAGES.deptWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block font-semibold hover:underline"
+                style={{ color: "var(--mac-accent)" }}
+              >
+                Visit Website →
+              </a>
             </section>
           )}
 
@@ -165,8 +201,8 @@ function Home({ confId }) {
         </aside>
       </div>
 
-      <QuickLinksStrip />
-      <Footer />
+      <QuickLinksStrip confid={confId} />
+      <Footer confid={confId} />
     </div>
   );
 }

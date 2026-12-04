@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { useSpeakersHref } from "./links";
 import useConfData, { resolveAsset } from "../../useConfData";
 
 // Sidebar carousel: one keynote speaker at a time, round photo + name.
@@ -9,6 +11,7 @@ export default function SpeakerCarousel({ confid }) {
     : [];
   const [index, setIndex] = useState(0);
   const count = speakers.length;
+  const speakersHref = useSpeakersHref(confid);
 
   useEffect(() => {
     if (count < 2) return;
@@ -70,6 +73,13 @@ export default function SpeakerCarousel({ confid }) {
           </div>
         </>
       )}
+      <Link
+        to={speakersHref}
+        className="mt-4 inline-block text-sm font-semibold uppercase hover:underline"
+        style={{ color: "var(--mac-accent)" }}
+      >
+        View All Speakers →
+      </Link>
     </div>
   );
 }

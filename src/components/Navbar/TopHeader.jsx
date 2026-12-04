@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 
-// White logo band above the menu bar: institute logo | conference lockup | IEEE logo.
+// White logo band above the menu bar: NITJ logo | conference lockup | MNNIT Allahabad logo.
 export default function TopHeader() {
   return (
     <div className="bg-white mac-font-body">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-3 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
         <div className="flex justify-start sm:justify-center">
           <img
-            src="/nitj.png"
+            src="/logo.png"
             alt="Dr B R Ambedkar National Institute of Technology Jalandhar"
             className="h-14 sm:h-20 lg:h-[104px] w-auto object-contain"
           />
@@ -56,9 +56,9 @@ export default function TopHeader() {
 
         <div className="flex justify-end sm:justify-center">
           <img
-            src="/ieee.png"
-            alt="IEEE Delhi Section"
-            className="h-9 sm:h-12 lg:h-[64px] w-auto object-contain"
+            src="/MNIT_logo.png"
+            alt="Motilal Nehru National Institute of Technology Allahabad"
+            className="h-14 sm:h-20 lg:h-[104px] w-auto object-contain"
           />
         </div>
       </div>
