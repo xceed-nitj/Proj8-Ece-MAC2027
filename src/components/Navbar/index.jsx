@@ -130,7 +130,7 @@ function DesktopNavItem({ item, location }) {
     : isActive(item.href, location);
 
   const linkClass = cx(
-    "mac-nav-link flex items-center gap-1 h-[50px] px-3 2xl:px-4 transition-colors duration-150 hover:bg-white/10",
+    "mac-nav-link flex items-center gap-1 h-[50px] px-2.5 xl:px-3 2xl:px-4 transition-colors duration-150 hover:bg-white/10",
     active && "mac-nav-active"
   );
 
@@ -225,13 +225,14 @@ export default function Navbar({ confid = CONF_ID }) {
           {({ open, close }) => (
             <>
               {/* Desktop */}
-              <div className="hidden xl:block">
-                <ul className="max-w-[1440px] mx-auto flex items-stretch justify-center px-2">
+              <div className="hidden lg:block">
+                {/* Wraps onto a second row rather than overflowing if the admin adds many items. */}
+                <ul className="max-w-[1440px] mx-auto flex flex-wrap items-stretch justify-center px-2">
                   <li className="mac-nav-item relative">
                     <Link
                       to="/"
                       className={cx(
-                        "mac-nav-link flex items-center gap-1.5 h-[50px] px-4 hover:bg-white/10",
+                        "mac-nav-link flex items-center gap-1.5 h-[50px] px-3 xl:px-4 hover:bg-white/10",
                         homeActive && "mac-nav-active"
                       )}
                     >
@@ -252,7 +253,7 @@ export default function Navbar({ confid = CONF_ID }) {
               </div>
 
               {/* Mobile bar */}
-              <div className="xl:hidden flex items-center justify-between h-[50px] px-4">
+              <div className="lg:hidden flex items-center justify-between h-[50px] px-4">
                 <Link to="/" className="mac-font-heading text-white text-lg tracking-wider" onClick={() => close()}>
                   MAC-2027
                 </Link>
@@ -266,7 +267,7 @@ export default function Navbar({ confid = CONF_ID }) {
 
               {/* Mobile panel */}
               <Disclosure.Panel
-                className="xl:hidden absolute left-0 right-0 top-full max-h-[75vh] overflow-y-auto shadow-2xl"
+                className="lg:hidden absolute left-0 right-0 top-full max-h-[75vh] overflow-y-auto shadow-2xl"
                 style={{ background: "var(--mac-primary-dark)", borderBottom: "3px solid var(--mac-accent)" }}
               >
                 <ul className="py-2">

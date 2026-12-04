@@ -286,3 +286,80 @@
 /* Sub-sections from the admin panel (subheading + content). */
 .mac-subsection { margin-top: 0.5rem; }
 .mac-subsection:first-child .mac-subheading { margin-top: 0; }
+
+/* ── Content-page title banner: campus photo under a navy → rose wash, with
+ * the signal rings on top (from .mac-signal-bg) and a short accent rule. */
+.mac-page-banner {
+  background:
+    linear-gradient(100deg, rgba(5, 15, 38, 0.94) 0%, rgba(11, 42, 99, 0.86) 45%, rgba(58, 29, 110, 0.82) 75%, rgba(122, 20, 80, 0.85) 100%),
+    url("/img1.jpg") center 40% / cover no-repeat,
+    #061736;
+  border-bottom: 3px solid var(--mac-accent);
+}
+.mac-banner-rule {
+  display: block;
+  width: 90px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--mac-accent-light), #ffffff);
+}
+
+/* Pasted text often carries inline black colour / white highlight; headings
+ * keep the theme colour regardless. */
+.mac-content h1 *, .mac-content h2 *, .mac-content h3 *,
+.mac-content h4 *, .mac-content h5 *, .mac-content h6 * {
+  color: inherit !important;
+  background-color: transparent !important;
+}
+
+/* Bold-only paragraphs ("Conference Theme", "Track 1: ...") as subheadings. */
+.mac-content p.mac-minor-heading {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--mac-accent);
+  margin: 1.6rem 0 0.8rem;
+  padding: 0 0 0.35rem 0.8rem;
+  border-left: 4px solid var(--mac-primary-2);
+  position: relative;
+  line-height: 1.3;
+}
+.mac-content p.mac-minor-heading::after {
+  content: "";
+  position: absolute;
+  left: 0.8rem;
+  bottom: 0;
+  width: 70px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--mac-primary-2), var(--mac-accent));
+}
+.mac-content p.mac-minor-heading * {
+  color: inherit !important;
+  background-color: transparent !important;
+  font-weight: inherit;
+}
+
+/* Text pasted from Word/web often carries inline black ("windowtext",
+ * rgb(0,0,0)); let it follow the page's body colour instead. */
+.mac-content [style*="rgb(0, 0, 0)"],
+.mac-content [style*="rgb(0,0,0)"],
+.mac-content [style*="windowtext"],
+.mac-content [style*="color: black"],
+.mac-content [style*="color:black"],
+.mac-content [style*="color: #000"],
+.mac-content [style*="color:#000"] {
+  color: inherit !important;
+}
+/* Justified text leaves big gaps on narrow screens. */
+@media (max-width: 767px) {
+  .mac-content .ql-align-justify,
+  .mac-content [style*="justify"] { text-align: left !important; }
+}
+
+/* Tables saved by the editor carry fixed column widths (<col width>) that
+ * squeeze them narrow and break words; let them use the full content width. */
+.mac-content .quill-better-table-wrapper { overflow-x: auto; }
+.mac-content table { width: 100% !important; table-layout: auto !important; }
+.mac-content col { width: auto !important; }
+.mac-content th, .mac-content td { overflow-wrap: normal; word-break: normal; min-width: 90px; }
