@@ -11,7 +11,7 @@ const MAINTENANCE_DEFAULTS = {
 
 // Full-screen "under maintenance" page, styled to match the XCEED footer theme
 // (deep navy background, blue glow line, dot grid, soft glow blobs).
-export default function Maintenance({ content = {} }) {
+export default function Maintenance({ content = {}, loginUrl = "" }) {
   const pick = (key) =>
     typeof content[key] === "string" && content[key].trim()
       ? content[key].trim()
@@ -155,6 +155,22 @@ export default function Maintenance({ content = {} }) {
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             />
           </div>
+
+          {/* Admins and the conference's event manager can still see the site. */}
+          {loginUrl && (
+            <div className="mt-10">
+              <p className="text-xs text-slate-500 mb-3">Event manager or admin?</p>
+              <a
+                href={loginUrl}
+                className="inline-flex items-center gap-2 rounded-lg border border-blue-500/40 bg-blue-600/20 px-5 py-2.5 text-sm font-semibold text-blue-100 hover:bg-blue-600/35 hover:border-blue-400/60 transition-colors duration-200"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" />
+                </svg>
+                Login to XCEED to view the site
+              </a>
+            </div>
+          )}
         </motion.div>
       </main>
 
@@ -188,4 +204,5 @@ Maintenance.propTypes = {
     subtitle: PropTypes.string,
     message: PropTypes.string,
   }),
+  loginUrl: PropTypes.string,
 };
