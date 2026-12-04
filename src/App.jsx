@@ -12,9 +12,10 @@ import Speaker5 from "./pages/Speaker5";
 import DateDesigns from "./pages/DateDesigns";
 import Maintenance from "./pages/Maintenance";
 import useMaintenance from "./useMaintenance";
+import { CONF_ID } from "./config";
 
 function App() {
-   const confid="69cc7e04993a5edc16baf0a3";
+   const confid = CONF_ID;
 
   const maintenance = useMaintenance(confid);
 
