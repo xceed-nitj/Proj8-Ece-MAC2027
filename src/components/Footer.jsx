@@ -94,7 +94,7 @@ export default function Footer({ confid = CONF_ID }) {
           {/* Organised by + quick links */}
           <div>
             <FooterHeading>About MAC 2027:</FooterHeading>
-            <p className="leading-relaxed mb-3">
+            <p className="leading-relaxed mb-3 text-justify hyphens-auto">
               The International Conference MAC 2027 brings together leading researchers and
               industry experts to explore advances in recent technologies.
             </p>

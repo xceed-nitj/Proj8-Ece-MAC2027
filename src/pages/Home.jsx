@@ -89,7 +89,7 @@ function Html({ html, loading }) {
   }
   return (
     <div
-      className="text-left md:text-justify leading-[1.75] text-[16px] [&_p]:mb-4"
+      className="mac-justify leading-[1.75] text-[16px] [&_p]:mb-4"
       style={{ color: "var(--mac-text)" }}
       dangerouslySetInnerHTML={{ __html: html || "" }}
     />

@@ -277,9 +277,18 @@
 .mac-content li[data-list="bullet"] { list-style-type: disc; }
 .mac-content li[data-list="ordered"] { list-style-type: decimal; }
 .mac-content .ql-ui { display: none; }
-.mac-content .ql-align-center { text-align: center; }
-.mac-content .ql-align-right { text-align: right; }
-.mac-content .ql-align-justify { text-align: justify; }
+/* Body text is justified on every page and screen size. Hyphenation keeps
+ * the gaps between words small on phones. Alignments chosen in the editor
+ * (centre / right) still win, and table cells stay left-aligned. */
+.mac-content,
+.mac-justify { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.mac-content p, .mac-content li, .mac-content blockquote,
+.mac-justify p, .mac-justify li, .mac-justify blockquote { text-align: justify; }
+.mac-content td p, .mac-content th p, .mac-content td li, .mac-content th li,
+.mac-justify td, .mac-justify th, .mac-justify td p, .mac-justify th p { text-align: left; }
+.mac-content :is(h1, h2, h3, h4, h5, h6, .mac-minor-heading), .mac-justify :is(h1, h2, h3, h4, h5, h6) { text-align: left; hyphens: manual; }
+.mac-content .ql-align-center, .mac-justify .ql-align-center { text-align: center; }
+.mac-content .ql-align-right, .mac-justify .ql-align-right { text-align: right; }
 .mac-content .ql-indent-1 { margin-left: 2em; }
 .mac-content .ql-indent-2 { margin-left: 4em; }
 
@@ -350,11 +359,6 @@
 .mac-content [style*="color: #000"],
 .mac-content [style*="color:#000"] {
   color: inherit !important;
-}
-/* Justified text leaves big gaps on narrow screens. */
-@media (max-width: 767px) {
-  .mac-content .ql-align-justify,
-  .mac-content [style*="justify"] { text-align: left !important; }
 }
 
 /* Tables saved by the editor carry fixed column widths (<col width>) that

@@ -52,7 +52,7 @@ function IEEECommittee(props) {
                         {data ? data.pageTitle : "Loading.."}
                     </p>
                     <p className="text-base text-justify font-sans font-base text-gray-800">
-                        {data ? <div dangerouslySetInnerHTML={{ __html: data.description }} /> : " "}
+                        {data ? <div className="mac-justify" dangerouslySetInnerHTML={{ __html: data.description }} /> : " "}
                     </p>
                 </div>
             </div>
