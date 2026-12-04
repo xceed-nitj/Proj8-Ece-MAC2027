@@ -12,7 +12,8 @@ import Speaker5 from "./pages/Speaker5";
 import DateDesigns from "./pages/DateDesigns";
 import Maintenance from "./pages/Maintenance";
 import useMaintenance from "./useMaintenance";
-import { CONF_ID } from "./config";
+import PreviewBar from "./components/PreviewBar";
+import { CONF_ID, XCEED_WEB } from "./config";
 
 function App() {
    const confid = CONF_ID;
@@ -25,7 +26,8 @@ function App() {
     return <div className="min-h-screen" style={{ background: "#0a0f1e" }} />;
   }
   if (maintenance.enabled) {
-    return <Maintenance content={maintenance.content} />;
+    const loginUrl = `${XCEED_WEB}/cf-preview/${confid}?return=${encodeURIComponent(window.location.href)}`;
+    return <Maintenance content={maintenance.content} loginUrl={loginUrl} />;
   }
   return (
     <>
@@ -55,6 +57,7 @@ function App() {
 
       </Routes >
       </div>
+      {maintenance.preview && <PreviewBar confid={confid} via={maintenance.preview} />}
     </>
   );
 }
