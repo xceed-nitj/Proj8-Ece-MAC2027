@@ -5,53 +5,7 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { motion } from "framer-motion";
 
-// Shared page chrome (Navbar + blue hero header + Footer) used by every page
-// that wants the "common template" look. Edit this once and every page that
-// renders <PageShell> picks up the change — CommonTemplate itself included.
-// Deterministic low-poly background for the page banner (blue / rose facets).
-const POLY_COLORS = ["#0b3c8c", "#082a63", "#1554c0", "#123f8f", "#3a1d6e", "#7a1450", "#c2185b", "#0e4aa8"];
-function LowPolyBackground() {
-  const cols = 9;
-  const rows = 3;
-  const w = 1440 / cols;
-  const h = 300 / rows;
-  let seed = 7;
-  const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-  const pts = [];
-  for (let r = 0; r <= rows; r++) {
-    pts.push([]);
-    for (let c = 0; c <= cols; c++) {
-      const edgeX = c === 0 || c === cols;
-      const edgeY = r === 0 || r === rows;
-      pts[r].push([
-        c * w + (edgeX ? 0 : (rand() - 0.5) * w * 0.7),
-        r * h + (edgeY ? 0 : (rand() - 0.5) * h * 0.7),
-      ]);
-    }
-  }
-  const tris = [];
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const a = pts[r][c], b = pts[r][c + 1], d = pts[r + 1][c], e = pts[r + 1][c + 1];
-      const flip = (r + c) % 2 === 0;
-      tris.push(flip ? [a, b, e] : [a, b, d], flip ? [a, e, d] : [b, e, d]);
-    }
-  }
-  return (
-    <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
-      {tris.map((t, i) => (
-        <polygon
-          key={i}
-          points={t.map((p) => p.join(",")).join(" ")}
-          fill={POLY_COLORS[Math.floor(rand() * POLY_COLORS.length)]}
-          stroke="rgba(255,255,255,0.04)"
-        />
-      ))}
-    </svg>
-  );
-}
-
-// Shared page chrome (Navbar + low-poly title banner + Footer) used by every
+// Shared page chrome (Navbar + title banner + Footer) used by every
 // page that wants the "common template" look. Edit this once and every page
 // that renders <PageShell> picks up the change — CommonTemplate itself included.
 export function PageShell({ confid, title, loading, maxWidth = "max-w-[1300px]", children }) {
@@ -60,9 +14,7 @@ export function PageShell({ confid, title, loading, maxWidth = "max-w-[1300px]",
       <Navbar confid={confid} />
 
       {/* ── Title banner ── */}
-      <div className="relative w-full overflow-hidden" style={{ minHeight: "180px" }}>
-        <LowPolyBackground />
-        <div className="absolute inset-0" style={{ background: "rgba(8,42,99,0.25)" }} />
+      <div className="mac-signal-bg mac-page-banner w-full" style={{ minHeight: "180px" }}>
         <div className="relative z-10 flex min-h-[180px] sm:min-h-[184px] items-center justify-center px-4 py-10 text-center">
           <motion.h1
             className="mac-font-heading font-bold uppercase text-white leading-tight"

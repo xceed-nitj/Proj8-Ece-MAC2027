@@ -37,7 +37,7 @@ const QUICK_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="mac-footer text-white/90 text-[15px]">
+    <footer className="mac-footer mac-signal-bg text-white/90 text-[15px]">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-16 pt-12 pb-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr_1.3fr]">
           {/* Contact */}

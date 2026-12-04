@@ -125,31 +125,42 @@
   text-shadow: 0 2px 12px rgba(8, 42, 99, 0.85), 0 0 2px rgba(0, 0, 0, 0.6);
 }
 
-/* Footer diagonal layers */
-.mac-footer {
-  background: var(--mac-primary-dark);
+/* Shared "signal" background (footer + page title banner): deep navy with
+   radiating signal waves (antenna motif) in the bottom-right corner over a
+   faint dot grid. */
+.mac-signal-bg {
+  background:
+    radial-gradient(ellipse at 85% 110%, rgba(194, 24, 91, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 0% 0%, rgba(21, 84, 192, 0.45) 0%, transparent 50%),
+    linear-gradient(160deg, #0a2350 0%, #061736 60%, #050f26 100%);
   position: relative;
   overflow: hidden;
-  font-family: "Open Sans", system-ui, sans-serif;
 }
-.mac-footer::before,
-.mac-footer::after {
+.mac-signal-bg::before,
+.mac-signal-bg::after {
   content: "";
   position: absolute;
-  inset: 0;
   pointer-events: none;
 }
-.mac-footer::before {
-  background: #123f8f;
-  clip-path: polygon(8% 0, 34% 0, 24% 100%, 12% 100%);
-  opacity: 0.9;
+.mac-signal-bg::before {
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
-.mac-footer::after {
-  background: linear-gradient(135deg, #3a1d6e 0%, #7a1450 100%);
-  clip-path: polygon(34% 0, 100% 0, 100% 100%, 24% 100%);
-  opacity: 0.92;
+.mac-signal-bg::after {
+  right: -180px;
+  bottom: -180px;
+  width: 760px;
+  height: 760px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Ccircle cx='600' cy='600' r='90' fill='none' stroke='%23ff6fa5' stroke-opacity='0.9' stroke-width='2'/%3E%3Ccircle cx='600' cy='600' r='160' fill='none' stroke='%23ff6fa5' stroke-opacity='0.64' stroke-width='2'/%3E%3Ccircle cx='600' cy='600' r='230' fill='none' stroke='%236fa3ff' stroke-opacity='0.56' stroke-width='1.5'/%3E%3Ccircle cx='600' cy='600' r='300' fill='none' stroke='%236fa3ff' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ccircle cx='600' cy='600' r='370' fill='none' stroke='%23ff6fa5' stroke-opacity='0.35' stroke-width='1.5'/%3E%3Ccircle cx='600' cy='600' r='440' fill='none' stroke='%236fa3ff' stroke-opacity='0.29' stroke-width='1'/%3E%3Ccircle cx='600' cy='600' r='510' fill='none' stroke='%236fa3ff' stroke-opacity='0.22' stroke-width='1'/%3E%3Ccircle cx='600' cy='600' r='580' fill='none' stroke='%23ff6fa5' stroke-opacity='0.16' stroke-width='1'/%3E%3C/svg%3E") no-repeat right bottom / contain;
 }
-.mac-footer > * { position: relative; z-index: 1; }
+@media (max-width: 640px) {
+  .mac-signal-bg::after { width: 420px; height: 420px; right: -120px; bottom: -120px; }
+}
+.mac-signal-bg > * { position: relative; z-index: 1; }
+.mac-footer { font-family: "Open Sans", system-ui, sans-serif; }
+/* Title banner: smaller wave set so the rings are visible in a short band. */
+.mac-page-banner::after { width: 520px; height: 520px; right: -140px; bottom: -260px; }
 
 @media (prefers-reduced-motion: reduce) {
   .mac-marquee-track { animation: none; }
