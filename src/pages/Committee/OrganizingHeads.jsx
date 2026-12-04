@@ -64,7 +64,7 @@ function OrganizingHeads(props) {
                     
                     {data ? (
                         <div className="text-gray-700 prose prose-invert max-w-none">
-                            <div dangerouslySetInnerHTML={{__html:data[2].description}}/>
+                            <div className="mac-justify" dangerouslySetInnerHTML={{__html:data[2].description}}/>
                         </div>
                     ) : (
                         <div className="animate-pulse">

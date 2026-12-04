@@ -68,7 +68,7 @@ function CommonNews() {
           <div className="w-40 h-1 bg-blue-600 mb-4"></div>
             
             <div
-              className="text-base text-gray-700 prose prose-invert prose-headings:text-[#2563eb] prose-a:text-[#2563eb] prose-strong:text-black max-w-none"
+              className="mac-justify text-base text-gray-700 prose prose-invert prose-headings:text-[#2563eb] prose-a:text-[#2563eb] prose-strong:text-black max-w-none"
               dangerouslySetInnerHTML={{ __html: data.description || '' }}
             />
           </div>
