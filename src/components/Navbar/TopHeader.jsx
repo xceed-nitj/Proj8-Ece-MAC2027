@@ -1,15 +1,22 @@
 import { Link } from "react-router-dom";
 
-// White logo band above the menu bar: NITJ logo | conference lockup | MNNIT Allahabad logo.
+// White logo band above the menu bar:
+// NITJ + MNNIT Allahabad logos | conference lockup | IEEE logos.
+// On phones each pair of logos stacks so the title keeps its room.
 export default function TopHeader() {
   return (
     <div className="bg-white mac-font-body">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-3 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-        <div className="flex justify-start sm:justify-center">
+        <div className="flex flex-col sm:flex-row items-center justify-start sm:justify-center gap-1 sm:gap-3 lg:gap-5">
           <img
             src="/logo.png"
             alt="Dr B R Ambedkar National Institute of Technology Jalandhar"
-            className="h-14 sm:h-20 lg:h-[104px] w-auto object-contain"
+            className="h-9 sm:h-16 lg:h-[96px] w-auto object-contain"
+          />
+          <img
+            src="/MNIT_logo.png"
+            alt="Motilal Nehru National Institute of Technology Allahabad"
+            className="h-9 sm:h-16 lg:h-[96px] w-auto object-contain"
           />
         </div>
 
@@ -54,11 +61,16 @@ export default function TopHeader() {
           </span>
         </Link>
 
-        <div className="flex justify-end sm:justify-center">
+        <div className="flex flex-col sm:flex-row items-center justify-end sm:justify-center gap-2 sm:gap-3 lg:gap-5">
           <img
-            src="/MNIT_logo.png"
-            alt="Motilal Nehru National Institute of Technology Allahabad"
-            className="h-14 sm:h-20 lg:h-[104px] w-auto object-contain"
+            src="/ieee.png"
+            alt="IEEE Delhi Section"
+            className="h-6 sm:h-10 lg:h-[56px] w-auto object-contain"
+          />
+          <img
+            src="/IEEE_student_branch.png"
+            alt="IEEE NITJ Student Branch"
+            className="h-6 sm:h-10 lg:h-[52px] w-auto object-contain"
           />
         </div>
       </div>
